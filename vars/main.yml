@@ -9,6 +9,9 @@ _openssl_requirements:
     - cargo
     - openssl
     - py3-cryptography
+  Archlinux:
+    - openssl
+    - python-pyopenssl
   Debian:
     - openssl
     - python3-openssl
@@ -18,6 +21,7 @@ _openssl_pip_packages:
   default:
     - pyOpenSSL
   Alpine: []
+  Archlinux: []
   Debian: []
 openssl_pip_packages: "{{ _openssl_pip_packages[ansible_facts['os_family']] | default(_openssl_pip_packages['default']) }}"
 
